@@ -62,7 +62,7 @@ function hero(k){
  return `<section class="intro ${k?'volume':'home'}"><div class="lead">
  <div class="eyebrow">${k?'Field guide '+num(n+1)+' / '+volumes[k][1]:'An illustrated collection'}</div>
  <h1>${k?names(k):'The Inner<br><em>Library.</em>'}</h1>
- <p>${k?volumes[k][3]:'Explore 160 ideas from eight thinkers. Bring a question to the Philosophers’ Table or pick a guide and wander.'}</p>
+ <p>${k?volumes[k][3]:'Explore 160 ideas from eight thinkers. Follow <a class="threadHome" href="#thread">the common thread</a> or bring a question to the Philosophers’ Table.'}</p>
  <div class="actions"><a class="button" href="${first?url(first):'#table'}">${k?(prev?'Continue reading':'Begin reading'):'Ask the table'} ${icon('arrow')}</a>
  <button data-do="random">${icon('shuffle')} Surprise me</button></div></div>
  <img class="psyche" fetchpriority="high" width="1536" height="1024" src="${k?cover(k):'cover.webp'}" alt="${k?'':'An open book unfolding into a mountain landscape with a winding path.'}"></section>`
@@ -74,6 +74,72 @@ function home(){
  ${last?`<a class="resume" href="${url(last)}">${art(last)}<div><small>Continue reading · ${names(last.k)}</small><h3>${last.title}</h3></div>${icon('arrow')}</a>`:''}
  <section class="section"><div class="eyebrow">One question, eight perspectives</div><h2>What’s on your mind?</h2>${questionList()}</section>`
 }
+// The paired readings are an editorial route through one ordinary evening.
+const thread=[
+ ['Look again.',
+  'Your friend is twenty minutes late for dinner. By the time you hear the doorbell, you’ve decided how little your time means to them. All the clock told you was the time.',
+  ['zhuangzi',8,'How quickly a collision acquires a villain.'],
+  ['montaigne',9,'How much of the story can you be sure of?']],
+ ['Loosen your grip.',
+  'The food has gone cold. You can warm it up. It’s harder to let go of the lovely evening you’d already pictured, the one where you opened the door looking effortlessly relaxed.',
+  ['buddha',4,'When did a wish become a demand?'],
+  ['watts',1,'The effort of trying to look at ease.']],
+ ['Know yourself.',
+  'What stings is that you always turn up early. Sometimes you sit outside in the car so nobody will know how early. A small part of you envies anyone who can keep people waiting.',
+  ['jung',1,'What might you secretly like permission to do?'],
+  ['diogenes',19,'Who made the rule you’re so good at keeping?']],
+ ['Look beyond yourself.',
+  'Halfway through the apology you notice your friend is struggling with the same coat button for the third time. You forget the line you’ve been rehearsing. “How was today?”',
+  ['murdoch',2,'What can you hear when your own voice goes quiet?'],
+  ['buddha',11,'Even a true thing has its moment.']],
+ ['Participate.',
+  'You tell them you were hurt. They listen. You agree that next time, a text would help. Then one of you puts a record on and the other scrapes the good bits off the bottom of the pan.',
+  ['camus',13,'What can you do for the person in front of you?'],
+  ['watts',4,'Which part of the evening were you waiting for?']]
+];
+function threadArt(){
+ // Each strand uses a guide's ink. They meet at the horizon, then separate.
+ const strands=[
+  ['#9d4226','M0 58 C155 58 179 187 340 126 S497 101 600 114 S808 219 947 109 S1122 87 1200 66'],
+  ['#235b88','M0 78 C103 78 190 171 354 112 S521 126 600 114 S723 43 894 115 S1078 162 1200 92'],
+  ['#bc7519','M0 98 C144 98 214 41 368 98 S556 114 600 114 S764 207 924 122 S1083 134 1200 113'],
+  ['#396549','M0 118 C202 118 204 8 369 84 S546 115 600 114 S719 68 892 124 S1047 91 1200 45'],
+  ['#304e87','M0 134 C130 134 287 65 405 119 S520 119 600 114 S790 63 935 86 S1081 190 1200 151'],
+  ['#b45528','M0 150 C112 150 195 69 330 117 S510 134 600 114 S777 71 852 98 S1070 172 1200 130'],
+  ['#802d47','M0 168 C147 168 223 202 390 121 S530 119 600 114 S753 147 871 128 S1039 78 1200 174'],
+  ['#744c89','M0 44 C146 44 242 165 389 137 S488 99 600 114 S789 193 933 135 S1092 33 1200 83']
+ ];
+ return `<svg class="weave" viewBox="0 0 1200 210" fill="none" aria-hidden="true">
+ <defs><linearGradient id="edges"><stop stop-color="white" stop-opacity="0"/><stop offset=".12" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="fade"><rect width="1200" height="210" fill="url(#edges)"/></mask></defs>
+ <g stroke="var(--accent)" transform="translate(600 55)">
+ ${Array.from({length:36},(_,i)=>`<path transform="rotate(${10*i})" d="M0 -36V-${i%3?40:46}"/>`).join('')}
+ <circle r="29" fill="var(--accent)" />
+ </g>
+ <g mask="url(#fade)">${strands.map(([ink,d])=>`<path stroke="${ink}" d="${d}" />`).join('')}</g></svg>`
+}
+function threadReading([k,id,gloss]){
+ const e=at(k,id);
+ return `<a href="${url(e)}">${art(e)}<div><small>${names(k)}</small><h3>${e.title}</h3><p>${gloss}</p></div>${icon('arrow')}</a>`
+}
+function threadPage(){
+ return `<article class="thread">
+ <div class="threadIntro"><small>Eight thinkers · Five principles</small>
+ <h1>The Common <em>Thread.</em></h1>
+ ${threadArt()}
+ <h2>Less grasping. <em>More noticing.</em></h2>
+ <p>Here’s one way to read the eight thinkers together. Imagine you’ve invited a friend over for dinner.</p></div>
+ ${thread.map(([title,story,...pair],i)=>`<section class="principle">
+ <div><small>${num(i+1)} / 05</small><h2>${title}</h2><p>${story}</p></div>
+ <div class="threadPair">${pair.map(threadReading).join('')}</div>
+ </section>`).join('')}
+ <div class="threadEnd">
+ <h2>Hold things a little more lightly.<br>See things a little more clearly.<br><em>Live a little more fully.</em></h2>
+ <p>What becomes possible when you stop insisting that things be otherwise?</p>
+ <a class="button" href="#table">Ask the table ${icon('arrow')}</a>
+ </div></article>`
+}
+
 function questionList(){return `<div class="prompts">${questions.map(([slug,title],i)=>`<a href="#questions/${slug}"><small>${num(i+1)}</small>${title}${icon('arrow')}</a>`).join('')}</div>`}
 function questionPage(q){
  if(!q)return `<section class="section"><div class="eyebrow">Questions</div><h1>What’s on your mind?</h1><p>Choose a situation. Compare eight readings of it and see where they part ways.</p><a href="#table" class="askLink">Ask your own question ${icon('arrow')}</a>${questionList()}</section>`;
@@ -126,7 +192,7 @@ function about(){
  ];
  return `<section class="section prose"><div class="eyebrow">About the collection</div><h1>The Inner Library</h1>
  <p>Eight illustrated guides to questions we keep coming back to. You can <a href="#library-home">browse the shelf</a>, <a href="#questions">compare eight perspectives</a> or <a href="#listen">listen to Alan Watts</a>.</p>
- <p>The summaries, everyday examples and closing reflections are our own interpretations. The links between thinkers are invitations to read them together. They don’t imply that one influenced the other. The comparison pages imagine how each idea might apply today. Follow the sources on each reading for the texts, talks and scholarship behind it.</p>
+ <p><a href="#thread">The Common Thread</a> offers one interpretation of where the eight guides meet. The summaries, everyday examples and closing reflections are our own interpretations. The links between thinkers are invitations to read them together. They don’t imply that one influenced the other. The comparison pages imagine how each idea might apply today. Follow the sources on each reading for the texts, talks and scholarship behind it.</p>
  ${keys.map((k,i)=>`<h2>${names(k)}</h2><p>${notes[i]}</p><details><summary>Sources and further reading</summary><div class="refs">${Object.keys(guides[k].sources).map(id=>external(k,id)).join('')}</div></details>`).join('')}
  <h2>The Philosophers’ Table</h2><p><a href="#table">Bring a question</a> to a collection of written perspectives. The Table looks for keywords in English and suggests one of 18 topics. Change the topic to see a different reading. All eight responses are editorial interpretations linked to sources. The Table keeps the submitted question in memory in this tab until you clear it or reload.</p><h2>About this edition</h2><p>This independent collection includes the original <a href="https://jamescamera.github.io/jung/">Jung</a> and <a href="https://jamescamera.github.io/watts/">Watts</a> guides. Illustrations are AI-generated interpretations. The portraits are imaginative. The reflections are for personal exploration.</p>
  <p>Bookmarks, reading position by entry and display choices stay in this browser when local storage is available. Clearing site data removes them. This site uses no analytics. External sites have their own privacy practices.</p></section>`
@@ -141,7 +207,7 @@ function reader(e,p){
  const i=ids.indexOf(e.id),prev=at(k,ids[i-1]),next=at(k,ids[i+1]);
  set('last',e.key);set('last-'+k,e.key);
  const origin=history.state?.origin, q=questions.find(x=>'questions/'+x[0]===origin);
- const choices={table:'Back to table',paths:'Reading paths',saved:'Saved',listen:'Listen','library-home':'Library',questions:'Questions',about:'About',[k]:names(k)};
+ const choices={thread:'Back to the thread',table:'Back to table',paths:'Reading paths',saved:'Saved',listen:'Listen','library-home':'Library',questions:'Questions',about:'About',[k]:names(k)};
  const to=q?origin:choices[origin]?origin:path?'paths':k;
  const back=q?'Back to question':choices[to];
  return `<article class="reader">
@@ -162,14 +228,14 @@ function render(){
  modal.close();
  const [slug,part]=location.hash.slice(1).split('~'),e=lookup.get(slug),q=questions.find(x=>'questions/'+x[0]===slug);
  const p=e&&guides[e.k].paths[+part-1]?.[2].includes(e.id)?+part:0;
- const pages={table:'The Philosophers’ Table',listen:'Listen',paths:'Reading paths',saved:'Saved',about:'About',questions:'Questions'};
+ const pages={thread:'The Common Thread',table:'The Philosophers’ Table',listen:'Listen',paths:'Reading paths',saved:'Saved',about:'About',questions:'Questions'};
  route=e||q||keys.includes(slug)||Object.hasOwn(pages,slug)?slug:'library-home';
  key=e?.k||(keys.includes(route)?route:null);
  document.title=[e?.title||q?.[1]||pages[route],key&&names(key),'The Inner Library'].filter(Boolean).join(' — ');
  const active=p?'paths':key?'library-home':q?'questions':route;
  document.querySelectorAll('nav a,.saved').forEach(a=>a.hash==='#'+active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  main.dataset.guide=key||'';
- main.innerHTML=route==='table'?tablePage():e?reader(e,p):q||route==='questions'?questionPage(q):route==='listen'?listenPage():route==='paths'?pathsPage():route==='about'?about():route==='library-home'?home():(key?hero(key):'')+'<section id="library"></section>';
+ main.innerHTML=route==='thread'?threadPage():route==='table'?tablePage():e?reader(e,p):q||route==='questions'?questionPage(q):route==='listen'?listenPage():route==='paths'?pathsPage():route==='about'?about():route==='library-home'?home():(key?hero(key):'')+'<section id="library"></section>';
  if(route==='table')setupTable();
  if($('#library')){filter=history.state?.filter||'';library()}
  updateSaved();main.focus({preventScroll:true});window.scrollTo(0,history.state?.y||0)
