@@ -453,3 +453,14 @@ nav,.saved span,.saved:after{display:none}
 .perspectives a p,.dispute p{font-size:16px}
 }
 @media(max-width:360px){.tools{gap:0}.portraits .portrait{width:11vw}}
+
+.companion{display:flex;align-items:center;gap:18px;border-block:1px solid var(--hair);padding:15px 4px;margin:22px 0 0;font:26px/1.1 var(--book);letter-spacing:-.02em}
+.companion .plate{height:56px;width:64px;flex:none}
+.companion small{font-size:10px;margin:0 0 4px}
+.companion svg{margin-left:auto}
+.companion:hover .plate{transform:scale(1.06)}
+.prose details .contextNote{font-size:16px;line-height:1.65;color:var(--dim)}
+@media(max-width:480px){
+.companion{font-size:23px;gap:12px}
+.companion .plate{width:48px;height:48px}
+}

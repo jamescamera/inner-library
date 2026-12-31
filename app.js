@@ -126,10 +126,15 @@ function about(){
  ];
  return `<section class="section prose"><div class="eyebrow">About the collection</div><h1>The Inner Library</h1>
  <p>Eight illustrated guides to questions we keep coming back to. You can <a href="#library-home">browse the shelf</a>, <a href="#questions">compare eight perspectives</a> or <a href="#listen">listen to Alan Watts</a>.</p>
- <p>The summaries, everyday examples and questions are original interpretations. The comparison pages imagine how each idea might apply today. Follow the sources on each reading for the texts, talks and scholarship behind it.</p>
+ <p>The summaries, everyday examples and closing reflections are our own interpretations. The links between thinkers are invitations to read them together. They don’t imply that one influenced the other. The comparison pages imagine how each idea might apply today. Follow the sources on each reading for the texts, talks and scholarship behind it.</p>
  ${keys.map((k,i)=>`<h2>${names(k)}</h2><p>${notes[i]}</p><details><summary>Sources and further reading</summary><div class="refs">${Object.keys(guides[k].sources).map(id=>external(k,id)).join('')}</div></details>`).join('')}
  <h2>The Philosophers’ Table</h2><p><a href="#table">Bring a question</a> to a collection of written perspectives. The Table looks for keywords in English and suggests one of 18 topics. Change the topic to see a different reading. All eight responses are editorial interpretations linked to sources. The Table keeps the submitted question in memory in this tab until you clear it or reload.</p><h2>About this edition</h2><p>This independent collection includes the original <a href="https://jamescamera.github.io/jung/">Jung</a> and <a href="https://jamescamera.github.io/watts/">Watts</a> guides. Illustrations are AI-generated interpretations. The portraits are imaginative. The reflections are for personal exploration.</p>
  <p>Bookmarks, reading position by entry and display choices stay in this browser when local storage is available. Clearing site data removes them. This site uses no analytics. External sites have their own privacy practices.</p></section>`
+}
+function closingSection({heading,body,see}){
+ const companion=see&&lookup.get(see);
+ const link=companion?`<a class="companion" href="${url(companion)}">${art(companion)}<span><small>${names(companion.k)}</small>${companion.title}</span>${icon('arrow')}</a>`:'';
+ return `<section class="closing"><h2>${heading}</h2><p>${body}</p>${link}</section>`
 }
 function reader(e,p){
  const k=e.k,path=guides[k].paths[p-1],ids=path?path[2]:guides[k].entries.map(x=>x.id);
@@ -144,11 +149,10 @@ function reader(e,p){
  <div class="opener"><button data-do="zoom" aria-label="Enlarge illustration">${art(e)}</button><small><a href="#${k}">${names(k)}</a> &nbsp; / &nbsp; ${path?path[0]:e.theme} &nbsp; / &nbsp; ${num(i+1)} of ${ids.length}</small><h1>${e.title}</h1><p>${e.sub}</p></div>
  <div class="prose"><h2>${volumes[k][4]}</h2><p>${e.idea}</p>
  <h2>In everyday life</h2><p>${e.example}</p>
- ${e.notice?'<h2>What to notice</h2><p>'+e.notice+'</p>':''}
- <h2>A second look</h2><p>${e.other}</p>
+ ${closingSection(e.closing)}
  <aside><small>For reflection</small><p>${e.prompt}</p></aside>
  ${e.talk?'<h2>Listen to Watts</h2>'+audioLink(recordings.find(r=>r.id===e.talk),true):''}
- <details><summary>Sources &amp; further reading</summary>${k==='jung'?'<p>'+e.book+'</p>':''}<div class="refs">${e.refs.map(id=>external(k,id)).join('')}</div></details>
+ <details><summary>Sources &amp; further reading</summary>${e.closing.context?'<p class="contextNote">'+e.closing.context+'</p>':''}${k==='jung'?'<p>'+e.book+'</p>':''}<div class="refs">${e.refs.map(id=>external(k,id)).join('')}</div></details>
  <div class="related">Related ${e.related.map(n=>`<a href="${url(at(k,n))}">${at(k,n).title}</a>`).join('')}</div>
  ${q?`<a class="questionReturn" href="#${to}" data-return>${icon('back')} ${q[1]}</a>`:''}
  <div class="next">${prev?`<a href="${url(prev,p)}">${icon('back')} Previous</a>`:''}
@@ -173,7 +177,7 @@ function render(){
 function results(q){
  const simplify=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const words=simplify(q).trim().split(/\s+/);
- const items=entries.filter(e=>words.every(w=>simplify([names(e.k),e.title,e.theme,e.sub,e.idea,e.example,e.prompt,e.notice,e.other,e.book,...e.refs.map(id=>guides[e.k].sources[id][0]),num(e.id)].join(' ')).includes(w)));
+ const items=entries.filter(e=>words.every(w=>simplify([names(e.k),e.title,e.theme,e.sub,e.idea,e.example,e.prompt,e.closing.heading,e.closing.body,e.closing.context,e.book,...e.refs.map(id=>guides[e.k].sources[id][0]),num(e.id)].join(' ')).includes(w)));
  $('#results').innerHTML=items.map(e=>`<a href="${url(e)}"><small>${names(e.k)}</small>${e.title}${icon('arrow')}</a>`).join('')||'<p>No matches. Try “wave” or “time”.</p>';
 }
 function go(hash){
