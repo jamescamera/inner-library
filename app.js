@@ -21,7 +21,11 @@ const volumes={
  jung:['Carl Jung','The unconscious','psyche','What shapes you beyond your awareness? Explore dreams, projections and the roles you play.','Jung’s idea'],
  watts:['Alan Watts','The art of letting go','ocean','Follow a wave, a dance and a few good jokes through Watts’s books and recorded talks.','Watts’s idea'],
  buddha:['The Buddha','Suffering & freedom','hero','From the sting of a remark to the company you keep, explore the Buddha’s teachings in the early discourses.','The teaching'],
- zhuangzi:['Zhuangzi','Freedom & change','hero','A butterfly dreams, a fish seems happy and a turtle turns down a government job. Find your way into a Daoist classic.','The story']
+ zhuangzi:['Zhuangzi','Freedom & change','hero','A butterfly dreams, a fish seems happy and a turtle turns down a government job. Find your way into a Daoist classic.','The story'],
+ camus:['Albert Camus','The absurd & revolt','hero','Walk downhill with Sisyphus, swim with two friends in a city under quarantine and ask what makes a life worth living.','The idea'],
+ diogenes:['Diogenes','Freedom & convention','hero','A jar, a lantern and a very inconvenient chicken. Explore the stories of Diogenes of Sinope, the philosopher who made a public art of needing less.','The story'],
+ montaigne:['Montaigne','The art of living','hero','From his tower library to a patch of cabbages, Michel de Montaigne turns his curiosity on the strangest subject he knows. Himself.','In the Essays'],
+ murdoch:['Iris Murdoch','Love & attention','hero','Look through a window, into a novel and across a dinner table. What would it take to see another person clearly?','The idea']
 };
 const keys=Object.keys(volumes),names=k=>volumes[k][0],num=n=>String(n).padStart(2,'0');
 const entries=keys.flatMap(k=>guides[k].entries.map(e=>Object.assign(e,{k,key:k+'/'+e.slug})));
@@ -58,8 +62,8 @@ function hero(k){
  return `<section class="intro ${k?'volume':'home'}"><div class="lead">
  <div class="eyebrow">${k?'Field guide '+num(n+1)+' / '+volumes[k][1]:'An illustrated collection'}</div>
  <h1>${k?names(k):'The Inner<br><em>Library.</em>'}</h1>
- <p>${k?volumes[k][3]:'Explore 80 ideas from four thinkers. Start with a question on your mind, or pick a guide and wander.'}</p>
- <div class="actions"><a class="button" href="${first?url(first):'#questions'}">${k?(prev?'Continue reading':'Begin reading'):'Start with a question'} ${icon('arrow')}</a>
+ <p>${k?volumes[k][3]:'Explore 160 ideas from eight thinkers. Bring a question to the Philosophers’ Table or pick a guide and wander.'}</p>
+ <div class="actions"><a class="button" href="${first?url(first):'#table'}">${k?(prev?'Continue reading':'Begin reading'):'Ask the table'} ${icon('arrow')}</a>
  <button data-do="random">${icon('shuffle')} Surprise me</button></div></div>
  <img class="psyche" fetchpriority="high" width="1536" height="1024" src="${k?cover(k):'cover.webp'}" alt="${k?'':'An open book unfolding into a mountain landscape with a winding path.'}"></section>`
 }
@@ -68,18 +72,18 @@ function home(){
  return hero()+`<section class="shelf"><div class="row"><h2>Field guides</h2><a href="#paths">Reading paths ${icon('arrow')}</a></div>
  <div class="volumes">${keys.map((k,i)=>`<a href="#${k}" class="${k}"><small>Vol. ${num(i+1)}</small><img class="psyche" alt="" src="${cover(k)}"><h3>${names(k)}</h3><p>${volumes[k][1]}</p>${icon('arrow')}</a>`).join('')}</div></section>
  ${last?`<a class="resume" href="${url(last)}">${art(last)}<div><small>Continue reading · ${names(last.k)}</small><h3>${last.title}</h3></div>${icon('arrow')}</a>`:''}
- <section class="section"><div class="eyebrow">One question, four perspectives</div><h2>What’s on your mind?</h2>${questionList()}</section>`
+ <section class="section"><div class="eyebrow">One question, eight perspectives</div><h2>What’s on your mind?</h2>${questionList()}</section>`
 }
 function questionList(){return `<div class="prompts">${questions.map(([slug,title],i)=>`<a href="#questions/${slug}"><small>${num(i+1)}</small>${title}${icon('arrow')}</a>`).join('')}</div>`}
 function questionPage(q){
- if(!q)return `<section class="section"><div class="eyebrow">Questions</div><h1>What’s on your mind?</h1><p>Choose a situation. Compare four readings of it and see where they part ways.</p>${questionList()}</section>`;
+ if(!q)return `<section class="section"><div class="eyebrow">Questions</div><h1>What’s on your mind?</h1><p>Choose a situation. Compare eight readings of it and see where they part ways.</p><a href="#table" class="askLink">Ask your own question ${icon('arrow')}</a>${questionList()}</section>`;
  return `<article class="compare"><div class="readerTools"><a href="#questions">${icon('back')} All questions</a><button data-do="share" aria-label="Copy link">${icon('link')}</button></div>
- <div class="opener"><small>One question · Four perspectives</small><h1>${q[1]}</h1><p>${q[2]}</p></div>
+ <div class="opener"><small>One question · Eight perspectives</small><h1>${q[1]}</h1><p>${q[2]}</p></div>
  <div class="interpret">${keys.map((k,i)=>{
  const [id,text]=q[3+i],e=at(k,id);
  return `<a href="${url(e)}">${art(e)}<div><h2>${names(k)}</h2><p>${text}</p><span>${e.title} ${icon('arrow')}</span></div></a>`
  }).join('')}</div>
- <div class="prose"><h2>Where they differ</h2><p>${q[7]}</p><aside><small>For reflection</small><p>${q[8]}</p></aside>
+ <div class="prose"><h2>Where they differ</h2><p>${q[11]}</p><aside><small>For reflection</small><p>${q[12]}</p></aside>
  <p class="note">These are our interpretations. Each illustration links to the reading and its sources.</p><div class="next"><a href="#questions">All questions</a><a class="button" href="#questions/${questions[(questions.indexOf(q)+1)%questions.length][0]}">Next question ${icon('arrow')}</a></div></div></article>`
 }
 function library(){
@@ -94,7 +98,7 @@ function library(){
  <div class="cards ${layout}">${items.map(e=>`<article class="card"><a href="${url(e)}"><small>${num(e.id)}</small>${art(e)}<div>${collection?'<b>'+names(e.k)+'</b>':''}<h3>${e.title}</h3><p>${e.sub}</p></div></a>${save(e.key)}</article>`).join('')}</div>`;
  updateSaved()
 }
-function pathsPage(){return `<section class="section"><div class="eyebrow">Sixteen ways in</div><h1>Reading paths</h1><p>Start with a situation and follow it through a handful of related ideas.</p>
+function pathsPage(){return `<section class="section"><div class="eyebrow">Thirty-two ways in</div><h1>Reading paths</h1><p>Start with a situation and follow it through a handful of related ideas.</p>
 ${keys.map(k=>`<h2 class="chapter"><a href="#${k}">${names(k)} ${icon('arrow')}</a></h2><div class="paths">${guides[k].paths.map(([name,desc,ids],i)=>`<a href="${url(at(k,ids[0]),i+1)}">${art(at(k,ids[0]))}<div><small>${ids.length} readings</small><h2>${name}</h2><p>${desc}</p></div>${icon('arrow')}</a>`).join('')}</div>`).join('')}</section>`}
 const recordings=guides.watts.recordings;
 function audioLink(r,compact=false){
@@ -114,13 +118,17 @@ function about(){
  'Carl Jung’s analytical psychology offers ways of interpreting experience. A strong feeling alone cannot establish a projection, and the collective unconscious remains a contested proposal. Entries distinguish Jung’s writings from later interpretations and relevant research.',
  'Alan Watts was an English writer and broadcaster with a distinctive reading of Zen, Daoism and Hindu philosophy. The guide presents his interpretations. The listening room links to twelve episodes drawn from archive recordings, hosted by his son Mark Watts.',
  'This selection focuses on early Buddhist teachings preserved in the Pali discourses. The texts were transmitted over generations. They represent one body of Buddhist literature among many. The links open English translations by Ṭhānissaro Bhikkhu. Traditional claims about rebirth and liberation belong to this religious context.',
- 'Zhuangzi is the name of a thinker and a book compiled from several voices. The first seven chapters are traditionally associated with Zhuang Zhou, though authorship is debated. We draw on later chapters too. Links open Herbert Giles’s 1889 translation, which uses older spellings such as Chuang Tzŭ and includes his commentary. Our retellings use modern names.'
+ 'Zhuangzi is the name of a thinker and a book compiled from several voices. The first seven chapters are traditionally associated with Zhuang Zhou, though authorship is debated. We draw on later chapters too. Links open Herbert Giles’s 1889 translation, which uses older spellings such as Chuang Tzŭ and includes his commentary. Our retellings use modern names.',
+ 'Albert Camus wrote fiction, journalism and philosophical essays. This guide reads his work in the context of French colonial Algeria and the political struggles of his time. A character’s voice can differ sharply from his own. Some readings discuss death and violence.',
+ 'Diogenes of Sinope survives largely through stories written down much later. These are anecdotes about the ancient Cynic tradition. Accounts and wording vary. The page links lead to C. D. Yonge’s translation of Diogenes Laertius, a different writer who collected them.',
+ 'Michel de Montaigne revised his Essays over many years. We let contradictions between chapters stand. Links use the Charles Cotton translation edited by William Carew Hazlitt. Chapter numbering varies by edition.',
+ 'The Iris Murdoch guide draws on The Sovereignty of Good, The Bell and The Sea, The Sea. We pair her philosophical arguments with scenes from fiction. Those pairings are interpretations, and the novels give their characters room to disagree.'
  ];
  return `<section class="section prose"><div class="eyebrow">About the collection</div><h1>The Inner Library</h1>
- <p>Four illustrated guides to questions we keep coming back to. You can <a href="#library-home">browse the shelf</a>, <a href="#questions">compare four perspectives</a> or <a href="#listen">listen to Alan Watts</a>.</p>
+ <p>Eight illustrated guides to questions we keep coming back to. You can <a href="#library-home">browse the shelf</a>, <a href="#questions">compare eight perspectives</a> or <a href="#listen">listen to Alan Watts</a>.</p>
  <p>The summaries, everyday examples and questions are original interpretations. The comparison pages imagine how each idea might apply today. Follow the sources on each reading for the texts, talks and scholarship behind it.</p>
  ${keys.map((k,i)=>`<h2>${names(k)}</h2><p>${notes[i]}</p><details><summary>Sources and further reading</summary><div class="refs">${Object.keys(guides[k].sources).map(id=>external(k,id)).join('')}</div></details>`).join('')}
- <h2>About this edition</h2><p>This independent collection includes the original <a href="https://jamescamera.github.io/jung/">Jung</a> and <a href="https://jamescamera.github.io/watts/">Watts</a> guides. Illustrations are AI-generated interpretations. The portraits are imaginative. The reflections are for personal exploration.</p>
+ <h2>The Philosophers’ Table</h2><p><a href="#table">Bring a question</a> to a collection of written perspectives. The Table looks for keywords in English and suggests one of 18 topics. Change the topic to see a different reading. All eight responses are editorial interpretations linked to sources. The Table keeps the submitted question in memory in this tab until you clear it or reload.</p><h2>About this edition</h2><p>This independent collection includes the original <a href="https://jamescamera.github.io/jung/">Jung</a> and <a href="https://jamescamera.github.io/watts/">Watts</a> guides. Illustrations are AI-generated interpretations. The portraits are imaginative. The reflections are for personal exploration.</p>
  <p>Bookmarks, reading position by entry and display choices stay in this browser when local storage is available. Clearing site data removes them. This site uses no analytics. External sites have their own privacy practices.</p></section>`
 }
 function reader(e,p){
@@ -128,7 +136,7 @@ function reader(e,p){
  const i=ids.indexOf(e.id),prev=at(k,ids[i-1]),next=at(k,ids[i+1]);
  set('last',e.key);set('last-'+k,e.key);
  const origin=history.state?.origin, q=questions.find(x=>'questions/'+x[0]===origin);
- const choices={paths:'Reading paths',saved:'Saved',listen:'Listen','library-home':'Library',questions:'Questions',about:'About',[k]:names(k)};
+ const choices={table:'Back to table',paths:'Reading paths',saved:'Saved',listen:'Listen','library-home':'Library',questions:'Questions',about:'About',[k]:names(k)};
  const to=q?origin:choices[origin]?origin:path?'paths':k;
  const back=q?'Back to question':choices[to];
  return `<article class="reader">
@@ -150,14 +158,15 @@ function render(){
  modal.close();
  const [slug,part]=location.hash.slice(1).split('~'),e=lookup.get(slug),q=questions.find(x=>'questions/'+x[0]===slug);
  const p=e&&guides[e.k].paths[+part-1]?.[2].includes(e.id)?+part:0;
- const pages={listen:'Listen',paths:'Reading paths',saved:'Saved',about:'About',questions:'Questions'};
+ const pages={table:'The Philosophers’ Table',listen:'Listen',paths:'Reading paths',saved:'Saved',about:'About',questions:'Questions'};
  route=e||q||keys.includes(slug)||Object.hasOwn(pages,slug)?slug:'library-home';
  key=e?.k||(keys.includes(route)?route:null);
  document.title=[e?.title||q?.[1]||pages[route],key&&names(key),'The Inner Library'].filter(Boolean).join(' — ');
  const active=p?'paths':key?'library-home':q?'questions':route;
  document.querySelectorAll('nav a,.saved').forEach(a=>a.hash==='#'+active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  main.dataset.guide=key||'';
- main.innerHTML=e?reader(e,p):q||route==='questions'?questionPage(q):route==='listen'?listenPage():route==='paths'?pathsPage():route==='about'?about():route==='library-home'?home():(key?hero(key):'')+'<section id="library"></section>';
+ main.innerHTML=route==='table'?tablePage():e?reader(e,p):q||route==='questions'?questionPage(q):route==='listen'?listenPage():route==='paths'?pathsPage():route==='about'?about():route==='library-home'?home():(key?hero(key):'')+'<section id="library"></section>';
+ if(route==='table')setupTable();
  if($('#library')){filter=history.state?.filter||'';library()}
  updateSaved();main.focus({preventScroll:true});window.scrollTo(0,history.state?.y||0)
 }
@@ -218,9 +227,10 @@ document.addEventListener('click',async ev=>{
  if(action==='top')window.scrollTo(0,0);
  if(action==='share'){try{await navigator.clipboard.writeText(location.href);notify('Link copied')}catch{window.prompt('Copy link',location.href)}}
 });
-document.addEventListener('change',ev=>{if(ev.target.matches('select')){filter=ev.target.value;library();$('select').focus({preventScroll:true})}});
+document.addEventListener('change',ev=>{if(ev.target.matches('#library select')){filter=ev.target.value;library();$('select').focus({preventScroll:true})}});
 document.addEventListener('keydown',ev=>{
  if(modal.open){if(ev.key==='Enter'&&ev.target.matches('input'))$('#results a')?.click();return}
+ if(ev.target.matches('textarea,input,select'))return;
  if(ev.key==='/'&&!ev.metaKey&&!ev.ctrlKey){ev.preventDefault();openDialog(true)}
 });
 history.scrollRestoration='manual';

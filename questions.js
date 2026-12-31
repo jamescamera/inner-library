@@ -49,3 +49,22 @@ const questions=[
 'Jung’s account of projection asks what might belong to you. The story of the bowl questions the demand to stay the same person through loss. Neither reading can tell you when grief should end or whether to make contact.',
 'What would you like to carry forward from knowing them?']
 ];
+
+// Each new contribution links the interpretation to one reading in its volume.
+const secondShelf=[
+[[14,'Grand revises the opening of his novel endlessly. Elsewhere, his imperfect work already helps a whole town. Who could use your rough first version?'],[11,'Imagine waiting at the other end of the message. What is the one sentence you actually need to receive?'],[2,'Put the whole tangle on paper once. Now you have something you can inspect without having to keep it all in motion.'],[2,'Try attending to the person receiving the message. What have they asked you for? Where have your fears about yourself crept into the answer?']],
+[[5,'Time looks different once its limits come into view. Which small pleasure are you keeping for a future version of yourself?'],[5,'The philosopher who gave up his cup kept a walking stick. Which support would let you keep doing something you love?'],[20,'Montaigne grows more attentive to ordinary pleasures as he gets older. Which part of today would you like to notice while it’s happening?'],[7,'You have years of practice telling a story about ageing. Which older person do you know who refuses to fit it?']],
+[[7,'An actor can give everything to a role and let it end. When does your performance get to finish?'],[6,'Diogenes made a nickname out of an insult. Which description of you contains something you might be proud to own?'],[10,'The office of mayor came with duties. Montaigne kept a life outside it. How much authority should this particular audience have?'],[1,'What did you miss about the room while you were watching yourself through other people’s eyes?']],
+[[3,'You may have to choose without ever receiving a guarantee. Which commitment seems worth making with the information you have?'],[18,'What would the reward cost you in freedom? Picture the person whose permission you would need to take a long lunch.'],[3,'Perhaps the person who dreamt about this job has changed. Let the earlier ambition and the present hesitation both be honest.'],[19,'Describe the decision from the seat of someone affected by it. Which possibility have you left out of the picture?']],
+[[1,'The question can surface in the middle of an ordinary successful day. At what precise point does your routine begin to feel strange?'],[8,'Who minted the currency you are counting your success in? Try keeping score for a week in hours you were free to give away.'],[20,'What if the difficulty is recognising a good moment while you’re inside it? Look for one you usually notice only in photographs.'],[20,'How much attention goes into checking your own satisfaction? What could absorb you for its own sake this afternoon?']],
+[[11,'The separated people in Oran long for ordinary habits. Which small detail of a shared day do you most want somebody to remember with you?'],[3,'The cup story has a limit here. People are never spare possessions. It might help to let go of one rule about how you ought to feel.'],[5,'Grief can be particular enough to live in a joke only two people understood. What detail would you save if you wrote a page about them?'],[8,'Caring for somebody includes respecting a life outside your wishes. What can you honour about them without asking anything in return?']]
+];
+const further=[
+'Camus points towards useful action before the sentence is perfect. Murdoch asks whether the recipient has been left out of the picture.',
+'Diogenes would happily discard the trappings of youth. Montaigne is interested in the particular pleasures age might make more vivid.',
+'Murdoch wonders what constant self-observation costs the people around us. Diogenes makes a public spectacle of being himself.',
+'Diogenes counts how much independence the job leaves you. Murdoch asks what it would let you do for someone else.',
+'Diogenes disputes the measure of success. Murdoch questions the effort spent measuring your own happiness at all.',
+'Montaigne makes room for the irreplaceable details of one friendship. Murdoch reminds us how easily a memory can come to serve our own wishes.'
+];
+questions.forEach((q,i)=>{q[7]+=' '+further[i];q.splice(7,0,...secondShelf[i])});

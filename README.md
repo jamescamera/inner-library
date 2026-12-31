@@ -2,7 +2,7 @@
 
 [Read the collection](https://jamescamera.github.io/inner-library/)
 
-Four illustrated guides, 80 short readings and six questions explored from four perspectives. The independent Jung and Watts websites remain available separately.
+Eight illustrated guides, 160 short readings, 32 paths and six questions explored from eight perspectives. The Philosophers’ Table uses 18 editorial topics matched in the browser. No user text is stored on disk by the app or sent to a server. The independent Jung and Watts websites remain available separately.
 
 Run `python -m http.server 8000` in this directory and open http://localhost:8000/. GitHub Pages serves the root of main. There is no build step.
 
